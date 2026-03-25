@@ -181,11 +181,13 @@ export function Header() {
                                         <span className="relative z-10 transition-colors">Darkest White</span>
                                     </a>
                                 </li>
-                                <li>
-                                    <button onClick={handleMembersClick} className="lift-component interaction-admin group flex items-center gap-1.5 text-primary-400">
-                                        <span className="relative z-10 group-hover:text-primary-300">Admin</span>
-                                    </button>
-                                </li>
+                                {user && user.role !== 'student' && user.role !== 'LCite' && (
+                                    <li>
+                                        <button onClick={handleMembersClick} className="lift-component interaction-admin group flex items-center gap-1.5 text-primary-400">
+                                            <span className="relative z-10 group-hover:text-primary-300">Admin</span>
+                                        </button>
+                                    </li>
+                                )}
                             </ul>
 
                             <div className="pl-4 ml-4 border-l border-white/10">
@@ -243,7 +245,9 @@ export function Header() {
                                     <Link to="/team" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Team</Link>
                                     <Link to="/alumni" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Alumni</Link>
                                     <Link to="/blog" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Blog</Link>
-                                    <button onClick={handleMembersClick} className="block w-full text-left px-4 py-2 text-primary-400 hover:text-primary-300 hover:bg-white/5 rounded-lg transition-colors">Admin</button>
+                                    {user && user.role !== 'student' && user.role !== 'LCite' && (
+                                        <button onClick={handleMembersClick} className="block w-full text-left px-4 py-2 text-primary-400 hover:text-primary-300 hover:bg-white/5 rounded-lg transition-colors">Admin</button>
+                                    )}
 
                                     {!isLoading && (
                                         <button
