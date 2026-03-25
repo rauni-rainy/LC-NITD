@@ -109,6 +109,20 @@ export function Header() {
     };
 
     const isActive = (path: string) => location.pathname === path;
+    const isDarkTheme = ['/', '/verve', '/nitmunxiv', '/auditions', '/dejavu'].includes(location.pathname);
+
+    const theme = {
+        navBg: isDarkTheme
+            ? (isScrolled ? 'bg-black/80 backdrop-blur-xl border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] py-2' : 'bg-black/40 backdrop-blur-lg border-white/5 py-4')
+            : (isScrolled ? 'bg-white/95 backdrop-blur-xl border-gray-200 shadow-lg py-2' : 'bg-white/80 backdrop-blur-lg border-white/40 shadow-sm py-4'),
+        logoText: isDarkTheme ? 'text-white/90 group-hover:text-white' : 'text-gray-800 group-hover:text-gray-900',
+        linkBase: isDarkTheme ? 'text-gray-300' : 'text-gray-600',
+        linkActiveBg: isDarkTheme ? 'bg-white/10' : 'bg-gray-200/60',
+        linkActiveText: isDarkTheme ? 'text-white' : 'text-gray-900',
+        divider: isDarkTheme ? 'border-white/10' : 'border-gray-300',
+        mobileToggle: isDarkTheme ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-gray-900',
+        mobileLink: isDarkTheme ? 'text-gray-300 hover:text-white hover:bg-white/5' : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100',
+    };
 
     return (
         <>
@@ -116,10 +130,7 @@ export function Header() {
                 initial={{ y: -100, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-                className={`fixed top-4 left-1/2 -translate-x-1/2 w-[98%] max-w-[1400px] z-50 transition-all duration-500 rounded-full border ${isScrolled
-                    ? 'bg-black/60 backdrop-blur-xl border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] py-2'
-                    : 'bg-black/40 backdrop-blur-lg border-white/5 py-4'
-                    }`}
+                className={`fixed top-4 left-1/2 -translate-x-1/2 w-[98%] max-w-[1400px] z-50 transition-all duration-500 rounded-full border ${theme.navBg}`}
             >
                 <div className="px-4 md:px-8">
                     <div className="flex items-center justify-between">
@@ -132,47 +143,47 @@ export function Header() {
                                 alt="The Literary Circle Logo"
                                 className="h-10 md:h-12 w-auto opacity-90 group-hover:opacity-100"
                             />
-                            <h1 className="hidden xl:block font-merriweather text-xl tracking-wide text-white/90 group-hover:text-white transition-colors duration-300">
+                            <h1 className={`hidden 2xl:block font-merriweather text-xl tracking-wide transition-colors duration-300 ${theme.logoText}`}>
                                 The Literary Circle
                             </h1>
                         </Link>
 
                         {/* Desktop Links (Lift Buttons) */}
-                        <div className="hidden lg:flex items-center space-x-1 xl:space-x-3">
-                            <ul className="flex items-center space-x-1 xl:space-x-2 text-sm xl:text-base text-gray-300">
+                        <div className="hidden lg:flex flex-1 items-center justify-end ml-4">
+                            <ul className={`flex items-center justify-end gap-1 xl:gap-3 text-xs xl:text-sm whitespace-nowrap ${theme.linkBase}`}>
                                 <li>
-                                    <Link to="/verve" className={`lift-component interaction-ripple group ${isActive('/verve') ? 'text-white bg-white/10 shadow-[0_0_15px_rgba(255,255,255,0.1)]' : ''}`}>
+                                    <Link to="/verve" className={`lift-component interaction-ripple group ${isActive('/verve') ? `${theme.linkActiveText} ${theme.linkActiveBg} shadow-[0_0_15px_rgba(255,255,255,0.1)]` : ''}`}>
                                         <span className="relative z-10">Verve</span>
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link to="/nitmunxiv" className={`lift-component interaction-sweep group ${isActive('/nitmunxiv') ? 'text-white bg-white/10 shadow-[0_0_15px_rgba(14,165,233,0.2)] text-primary-300' : ''}`}>
+                                    <Link to="/nitmunxiv" className={`lift-component interaction-sweep group ${isActive('/nitmunxiv') ? `${theme.linkActiveText} ${theme.linkActiveBg} shadow-[0_0_15px_rgba(14,165,233,0.2)] ${isDarkTheme ? 'text-primary-300' : 'text-primary-600'}` : ''}`}>
                                         <span className="relative z-10 font-medium">NITMUN</span>
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link to="/auditions" className={`lift-component interaction-spotlight group ${isActive('/auditions') ? 'text-white bg-white/10 shadow-[0_0_15px_rgba(14,165,233,0.3)]' : ''}`}>
+                                    <Link to="/auditions" className={`lift-component interaction-spotlight group ${isActive('/auditions') ? `${theme.linkActiveText} ${theme.linkActiveBg} shadow-[0_0_15px_rgba(14,165,233,0.3)]` : ''}`}>
                                         <span className="relative z-10">Membership Drive</span>
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link to="/dejavu" className={`lift-component interaction-blur group ${isActive('/dejavu') ? 'text-white bg-white/10 opacity-100 blur-0' : ''}`}>
+                                    <Link to="/dejavu" className={`lift-component interaction-blur group ${isActive('/dejavu') ? `${theme.linkActiveText} ${theme.linkActiveBg} opacity-100 blur-0` : ''}`}>
                                         <span className="relative z-10">Déjà Vu</span>
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link to="/team" className={`lift-component interaction-team group flex items-center gap-1.5 ${isActive('/team') ? 'text-white bg-white/10' : ''}`}>
+                                    <Link to="/team" className={`lift-component interaction-team group flex items-center gap-1.5 ${isActive('/team') ? `${theme.linkActiveText} ${theme.linkActiveBg}` : ''}`}>
                                         <span className="relative z-10">Team</span>
                                         <Users size={14} className={`silhouettes absolute right-1 z-0 ${isActive('/team') ? 'opacity-30 translate-y-0' : ''}`} />
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link to="/alumni" className={`lift-component interaction-golden group ${isActive('/alumni') ? 'text-yellow-100 bg-white/10 shadow-[0_0_15px_rgba(252,211,77,0.2)]' : ''}`}>
+                                    <Link to="/alumni" className={`lift-component interaction-golden group ${isActive('/alumni') ? `${isDarkTheme ? 'text-yellow-100' : 'text-yellow-700'} ${theme.linkActiveBg} shadow-[0_0_15px_rgba(252,211,77,0.2)]` : ''}`}>
                                         <span className="relative z-10">Alumni</span>
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link to="/blog" className={`lift-component interaction-typewriter group ${isActive('/blog') ? 'text-white bg-white/10' : ''}`}>
+                                    <Link to="/blog" className={`lift-component interaction-typewriter group ${isActive('/blog') ? `${theme.linkActiveText} ${theme.linkActiveBg}` : ''}`}>
                                         <span className="relative z-10">Blog</span>
                                     </Link>
                                 </li>
@@ -183,19 +194,19 @@ export function Header() {
                                 </li>
                                 {user && user.role !== 'student' && user.role !== 'LCite' && (
                                     <li>
-                                        <button onClick={handleMembersClick} className="lift-component interaction-admin group flex items-center gap-1.5 text-primary-400">
+                                        <button onClick={handleMembersClick} className={`lift-component interaction-admin group flex items-center gap-1.5 ${isDarkTheme ? 'text-primary-400' : 'text-primary-600'}`}>
                                             <span className="relative z-10 group-hover:text-primary-300">Admin</span>
                                         </button>
                                     </li>
                                 )}
                             </ul>
 
-                            <div className="pl-4 ml-4 border-l border-white/10">
+                            <div className={`pl-4 ml-4 border-l ${theme.divider}`}>
                                 {!isLoading && (
                                     <button
                                         onClick={handleAuthButtonClick}
                                         className={`lift-component group flex items-center gap-2 px-4 py-2 font-medium rounded-full transition-all duration-300 overflow-hidden ${user
-                                            ? 'bg-white/10 border-white/20 text-white'
+                                            ? `${theme.linkActiveBg} ${isDarkTheme ? 'border-white/20' : 'border-gray-300'} ${theme.linkActiveText}`
                                             : 'bg-primary-600/80 border-primary-500/50 text-white hover:bg-primary-500'
                                             }`}
                                     >
@@ -221,7 +232,7 @@ export function Header() {
                         {/* Mobile Menu Toggle */}
                         <button
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                            className="lg:hidden p-2 text-gray-300 hover:text-white transition-colors"
+                            className={`lg:hidden p-2 transition-colors ${theme.mobileToggle}`}
                             aria-label="Toggle menu"
                         >
                             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -237,16 +248,16 @@ export function Header() {
                                 exit={{ height: 0, opacity: 0 }}
                                 className="lg:hidden overflow-hidden"
                             >
-                                <div className="pt-6 pb-4 mt-4 border-t border-white/10 space-y-2">
-                                    <Link to="/verve" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Verve</Link>
-                                    <Link to="/nitmunxiv" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">NITMUN</Link>
-                                    <Link to="/auditions" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Membership Drive</Link>
-                                    <Link to="/dejavu" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Déjà Vu</Link>
-                                    <Link to="/team" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Team</Link>
-                                    <Link to="/alumni" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Alumni</Link>
-                                    <Link to="/blog" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Blog</Link>
+                                <div className={`pt-6 pb-4 mt-4 border-t space-y-2 ${theme.divider}`}>
+                                    <Link to="/verve" onClick={() => setIsMobileMenuOpen(false)} className={`block px-4 py-2 rounded-lg transition-colors ${theme.mobileLink}`}>Verve</Link>
+                                    <Link to="/nitmunxiv" onClick={() => setIsMobileMenuOpen(false)} className={`block px-4 py-2 rounded-lg transition-colors ${theme.mobileLink}`}>NITMUN</Link>
+                                    <Link to="/auditions" onClick={() => setIsMobileMenuOpen(false)} className={`block px-4 py-2 rounded-lg transition-colors ${theme.mobileLink}`}>Membership Drive</Link>
+                                    <Link to="/dejavu" onClick={() => setIsMobileMenuOpen(false)} className={`block px-4 py-2 rounded-lg transition-colors ${theme.mobileLink}`}>Déjà Vu</Link>
+                                    <Link to="/team" onClick={() => setIsMobileMenuOpen(false)} className={`block px-4 py-2 rounded-lg transition-colors ${theme.mobileLink}`}>Team</Link>
+                                    <Link to="/alumni" onClick={() => setIsMobileMenuOpen(false)} className={`block px-4 py-2 rounded-lg transition-colors ${theme.mobileLink}`}>Alumni</Link>
+                                    <Link to="/blog" onClick={() => setIsMobileMenuOpen(false)} className={`block px-4 py-2 rounded-lg transition-colors ${theme.mobileLink}`}>Blog</Link>
                                     {user && user.role !== 'student' && user.role !== 'LCite' && (
-                                        <button onClick={handleMembersClick} className="block w-full text-left px-4 py-2 text-primary-400 hover:text-primary-300 hover:bg-white/5 rounded-lg transition-colors">Admin</button>
+                                        <button onClick={handleMembersClick} className={`block w-full text-left px-4 py-2 rounded-lg transition-colors ${theme.mobileLink}`}>Admin</button>
                                     )}
 
                                     {!isLoading && (
