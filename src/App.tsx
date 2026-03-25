@@ -1,8 +1,33 @@
 import { useEffect } from 'react';
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
 import { AuthProvider } from './context';
 import { HomePage, NitmunxivPage, AuditionsPage, MembersDashboardPage, DejaVuPage, AlumniPage, TeamPage, VervePage, CheckpointCompletedPage, BlogPage } from './pages';
 import { migrateTeamMembersToFirestore } from './firebase/migrateTeam';
+import { PageTransition, Header } from './components/layout';
+
+function AnimatedRoutes() {
+  const location = useLocation();
+  return (
+    <>
+      <Header />
+      <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<PageTransition><HomePage /></PageTransition>} />
+        <Route path="/auditions" element={<PageTransition><AuditionsPage /></PageTransition>} />
+        <Route path="/dejavu" element={<PageTransition><DejaVuPage /></PageTransition>} />
+        <Route path="/members" element={<PageTransition><MembersDashboardPage /></PageTransition>} />
+        <Route path="/alumni" element={<PageTransition><AlumniPage /></PageTransition>} />
+        <Route path="/team" element={<PageTransition><TeamPage /></PageTransition>} />
+        <Route path="/nitmunxiv" element={<PageTransition><NitmunxivPage /></PageTransition>} />
+        <Route path="/verve" element={<PageTransition><VervePage /></PageTransition>} />
+        <Route path="/checkpoint-completed/:id" element={<PageTransition><CheckpointCompletedPage /></PageTransition>} />
+        <Route path="/blog" element={<PageTransition><BlogPage /></PageTransition>} />
+      </Routes>
+    </AnimatePresence>
+    </>
+  );
+}
 
 function App() {
   useEffect(() => {
@@ -12,18 +37,7 @@ function App() {
   return (
     <AuthProvider>
       <HashRouter>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/auditions" element={<AuditionsPage />} />
-          <Route path="/dejavu" element={<DejaVuPage />} />
-          <Route path="/members" element={<MembersDashboardPage />} />
-          <Route path="/alumni" element={<AlumniPage />} />
-          <Route path="/team" element={<TeamPage />} />
-          <Route path="/nitmunxiv" element={<NitmunxivPage />} />
-          <Route path="/verve" element={<VervePage />} />
-          <Route path="/checkpoint-completed/:id" element={<CheckpointCompletedPage />} />
-          <Route path="/blog" element={<BlogPage />} />
-        </Routes>
+        <AnimatedRoutes />
       </HashRouter>
     </AuthProvider>
   );

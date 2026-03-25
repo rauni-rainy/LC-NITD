@@ -1,5 +1,5 @@
-import { Header, Footer } from '../components/layout';
-import { HeroSection, AboutSection } from '../components/sections';
+import { Footer } from '../components/layout';
+import { ElevatorShaft } from '../components/home/ElevatorShaft';
 import { SEO } from '../components/SEO';
 
 
@@ -37,10 +37,9 @@ export function HomePage() {
                     }
                 }}
             />
-            <Header />
+
             <main>
-                <HeroSection />
-                <AboutSection />
+                <ElevatorShaft />
             </main>
             <Footer />
         </div>

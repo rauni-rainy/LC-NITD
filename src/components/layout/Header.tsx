@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { Menu, X, LogIn, User, Users } from 'lucide-react';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
+import { Menu, X, LogIn, User, Users, Lock, Unlock } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { siteConfig } from '../../data/siteConfig';
+
 import { useAuth } from '../../context';
 import { LoginModal, SetPasswordModal, UserProfileModal } from '../auth';
 
@@ -63,6 +63,7 @@ function AccessDeniedModal({ isOpen, onClose, role }: { isOpen: boolean; onClose
 
 export function Header() {
     const navigate = useNavigate();
+    const location = useLocation();
     const { user, needsPasswordSetup, isLoading } = useAuth();
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -75,7 +76,6 @@ export function Header() {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 0);
         };
-
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
@@ -97,12 +97,10 @@ export function Header() {
 
     const handleMembersClick = () => {
         setIsMobileMenuOpen(false);
-
         if (!user) {
             setIsLoginModalOpen(true);
             return;
         }
-
         if (user.admin) {
             navigate('/members');
         } else {
@@ -110,294 +108,162 @@ export function Header() {
         }
     };
 
+    const isActive = (path: string) => location.pathname === path;
+
     return (
         <>
-            <nav
-                className={`fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl z-50 transition-all duration-300 rounded-2xl ${isScrolled
-                    ? 'bg-white/95 backdrop-blur-md shadow-lg'
-                    : 'bg-white/80 backdrop-blur-sm'
+            <motion.nav
+                initial={{ y: -100, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+                className={`fixed top-4 left-1/2 -translate-x-1/2 w-[98%] max-w-[1400px] z-50 transition-all duration-500 rounded-full border ${isScrolled
+                        ? 'bg-black/60 backdrop-blur-xl border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] py-2'
+                        : 'bg-black/40 backdrop-blur-lg border-white/5 py-4'
                     }`}
             >
-                <div className="px-6 py-3">
+                <div className="px-4 md:px-8">
                     <div className="flex items-center justify-between">
-                        <a href="#" className="flex items-center">
-                            <img
+                        {/* Title & Logo */}
+                        <Link to="/" className="flex items-center gap-3 group">
+                            <motion.img
+                                whileHover={{ rotate: 180 }}
+                                transition={{ duration: 0.6, ease: "easeInOut" }}
                                 src="images/team/LClogo.webp"
                                 alt="The Literary Circle Logo"
-                                className="h-12 w-auto"
+                                className="h-10 md:h-12 w-auto opacity-90 group-hover:opacity-100"
                             />
-                        </a>
+                            <h1 className="hidden xl:block font-merriweather text-xl tracking-wide text-white/90 group-hover:text-white transition-colors duration-300">
+                                The Literary Circle
+                            </h1>
+                        </Link>
 
-                        <div className="hidden md:flex items-center space-x-8">
-                            <ul className="flex items-center space-x-8">
-                                {siteConfig.navigation.map((item) => (
-                                    <li key={item.label}>
-                                        <a
-                                            href={item.href}
-                                            target={item.external ? '_blank' : undefined}
-                                            rel={item.external ? 'noopener noreferrer' : undefined}
-                                            className="font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                        >
-                                            {item.label}
-                                        </a>
-                                    </li>
-                                ))}
+                        {/* Desktop Links (Lift Buttons) */}
+                        <div className="hidden lg:flex items-center space-x-1 xl:space-x-3">
+                            <ul className="flex items-center space-x-1 xl:space-x-2 text-sm xl:text-base text-gray-300">
                                 <li>
-                                    <Link
-                                        to="/verve"
-                                        className="font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                    >
-                                        Verve
+                                    <Link to="/verve" className={`lift-component interaction-ripple group ${isActive('/verve') ? 'text-white bg-white/10 shadow-[0_0_15px_rgba(255,255,255,0.1)]' : ''}`}>
+                                        <span className="relative z-10">Verve</span>
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link
-                                        to="/nitmunxiv"
-                                        className="font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                    >
-                                        NITMUN
+                                    <Link to="/nitmunxiv" className={`lift-component interaction-sweep group ${isActive('/nitmunxiv') ? 'text-white bg-white/10 shadow-[0_0_15px_rgba(14,165,233,0.2)] text-primary-300' : ''}`}>
+                                        <span className="relative z-10 font-medium">NITMUN</span>
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link
-                                        to="/auditions"
-                                        className="font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                    >
-                                        Auditions
+                                    <Link to="/auditions" className={`lift-component interaction-spotlight group ${isActive('/auditions') ? 'text-white bg-white/10 shadow-[0_0_15px_rgba(14,165,233,0.3)]' : ''}`}>
+                                        <span className="relative z-10">Auditions</span>
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link
-                                        to="/dejavu"
-                                        className="font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                    >
-                                        Déjà Vu
+                                    <Link to="/dejavu" className={`lift-component interaction-blur group ${isActive('/dejavu') ? 'text-white bg-white/10 opacity-100 blur-0' : ''}`}>
+                                        <span className="relative z-10">Déjà Vu</span>
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link
-                                        to="/team"
-                                        className="font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                    >
-                                        Team
+                                    <Link to="/team" className={`lift-component interaction-team group flex items-center gap-1.5 ${isActive('/team') ? 'text-white bg-white/10' : ''}`}>
+                                        <span className="relative z-10">Team</span>
+                                        <Users size={14} className={`silhouettes absolute right-1 z-0 ${isActive('/team') ? 'opacity-30 translate-y-0' : ''}`} />
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link
-                                        to="/alumni"
-                                        className="font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                    >
-                                        Alumni
+                                    <Link to="/alumni" className={`lift-component interaction-golden group ${isActive('/alumni') ? 'text-yellow-100 bg-white/10 shadow-[0_0_15px_rgba(252,211,77,0.2)]' : ''}`}>
+                                        <span className="relative z-10">Alumni</span>
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link
-                                        to="/blog"
-                                        className="font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                    >
-                                        Blog
+                                    <Link to="/blog" className={`lift-component interaction-typewriter group ${isActive('/blog') ? 'text-white bg-white/10' : ''}`}>
+                                        <span className="relative z-10">Blog</span>
                                     </Link>
                                 </li>
                                 <li>
-                                    <a
-                                        href="https://darkestwhiteblog.wordpress.com/"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                    >
-                                        Darkest White
+                                    <a href="https://darkestwhiteblog.wordpress.com/" target="_blank" rel="noopener noreferrer" className="lift-component interaction-invert group">
+                                        <span className="relative z-10 transition-colors">Darkest White</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <button
-                                        onClick={handleMembersClick}
-                                        className="flex items-center gap-1.5 font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                    >
-                                        <Users size={16} />
-                                        Admin
+                                    <button onClick={handleMembersClick} className="lift-component interaction-admin group flex items-center gap-1.5 text-primary-400">
+                                        <span className="relative z-10 group-hover:text-primary-300">Admin</span>
                                     </button>
                                 </li>
                             </ul>
 
-                            {!isLoading && (
-                                <button
-                                    onClick={handleAuthButtonClick}
-                                    className={`flex items-center gap-2 px-4 py-2 font-medium rounded-lg transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105 ${user
-                                        ? 'bg-white border-2 border-primary-600 text-primary-600 hover:bg-primary-50'
-                                        : 'bg-gradient-to-r from-primary-600 to-primary-700 text-white hover:from-primary-700 hover:to-primary-800'
-                                        }`}
-                                >
-                                    {user ? (
-                                        <>
-                                            <User size={18} />
-                                            {user.userId}
-                                        </>
-                                    ) : (
-                                        <>
-                                            <LogIn size={18} />
-                                            Login
-                                        </>
-                                    )}
-                                </button>
-                            )}
+                            <div className="pl-4 ml-4 border-l border-white/10">
+                                {!isLoading && (
+                                    <button
+                                        onClick={handleAuthButtonClick}
+                                        className={`lift-component group flex items-center gap-2 px-4 py-2 font-medium rounded-full transition-all duration-300 overflow-hidden ${user
+                                                ? 'bg-white/10 border-white/20 text-white'
+                                                : 'bg-primary-600/80 border-primary-500/50 text-white hover:bg-primary-500'
+                                            }`}
+                                    >
+                                        <div className="relative z-10 flex items-center gap-2">
+                                            {user ? (
+                                                <>
+                                                    <User size={16} />
+                                                    <span className="text-sm">{user.userId}</span>
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <Lock size={16} className="group-hover:hidden" />
+                                                    <Unlock size={16} className="hidden group-hover:block text-yellow-300" />
+                                                    <span className="text-sm tracking-wide">Enter</span>
+                                                </>
+                                            )}
+                                        </div>
+                                    </button>
+                                )}
+                            </div>
                         </div>
 
+                        {/* Mobile Menu Toggle */}
                         <button
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                            className="md:hidden p-2 text-gray-700 hover:text-primary-600"
+                            className="lg:hidden p-2 text-gray-300 hover:text-white transition-colors"
                             aria-label="Toggle menu"
                         >
                             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
                         </button>
                     </div>
 
-                    {isMobileMenuOpen && (
-                        <div className="md:hidden mt-4 pb-4 border-t border-gray-200">
-                            <ul className="flex flex-col space-y-4 pt-4">
-                                {siteConfig.navigation.map((item) => (
-                                    <li key={item.label}>
-                                        <a
-                                            href={item.href}
-                                            target={item.external ? '_blank' : undefined}
-                                            rel={item.external ? 'noopener noreferrer' : undefined}
-                                            className="block font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                            onClick={() => setIsMobileMenuOpen(false)}
+                    {/* Mobile Menu (Glassmorphic Drawer) */}
+                    <AnimatePresence>
+                        {isMobileMenuOpen && (
+                            <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: 'auto', opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                className="lg:hidden overflow-hidden"
+                            >
+                                <div className="pt-6 pb-4 mt-4 border-t border-white/10 space-y-2">
+                                    <Link to="/verve" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Verve</Link>
+                                    <Link to="/nitmunxiv" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">NITMUN</Link>
+                                    <Link to="/auditions" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Auditions</Link>
+                                    <Link to="/dejavu" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Déjà Vu</Link>
+                                    <Link to="/team" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Team</Link>
+                                    <Link to="/alumni" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Alumni</Link>
+                                    <Link to="/blog" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Blog</Link>
+                                    <button onClick={handleMembersClick} className="block w-full text-left px-4 py-2 text-primary-400 hover:text-primary-300 hover:bg-white/5 rounded-lg transition-colors">Admin</button>
+
+                                    {!isLoading && (
+                                        <button
+                                            onClick={handleAuthButtonClick}
+                                            className="mt-4 w-full flex items-center justify-center gap-2 px-4 py-3 font-medium rounded-lg text-white bg-primary-600/80 hover:bg-primary-500 transition-colors"
                                         >
-                                            {item.label}
-                                        </a>
-                                    </li>
-                                ))}
-                                <li>
-                                    <Link
-                                        to="/verve"
-                                        className="block font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                    >
-                                        Verve
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        to="/nitmunxiv"
-                                        className="block font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                    >
-                                        NITMUN
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        to="/auditions"
-                                        className="block font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                    >
-                                        Auditions
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        to="/dejavu"
-                                        className="block font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                    >
-                                        Déjà Vu
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        to="/team"
-                                        className="block font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                    >
-                                        Team
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        to="/alumni"
-                                        className="block font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                    >
-                                        Alumni
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        to="/blog"
-                                        className="block font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                    >
-                                        Blog
-                                    </Link>
-                                </li>
-                                <li>
-                                    <a
-                                        href="https://darkestwhiteblog.wordpress.com/"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="block font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                        onClick={() => setIsMobileMenuOpen(false)}
-                                    >
-                                        Darkest White
-                                    </a>
-                                </li>
-                                <li>
-                                    <button
-                                        onClick={handleMembersClick}
-                                        className="flex items-center gap-1.5 font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
-                                    >
-                                        <Users size={16} />
-                                        Admin
-                                    </button>
-                                </li>
-                            </ul>
-
-                            {!isLoading && (
-                                <button
-                                    onClick={handleAuthButtonClick}
-                                    className={`mt-4 w-full flex items-center justify-center gap-2 px-4 py-3 font-medium rounded-lg transition-all duration-200 ${user
-                                        ? 'bg-white border-2 border-primary-600 text-primary-600'
-                                        : 'bg-gradient-to-r from-primary-600 to-primary-700 text-white'
-                                        }`}
-                                >
-                                    {user ? (
-                                        <>
-                                            <User size={18} />
-                                            {user.userId}
-                                        </>
-                                    ) : (
-                                        <>
-                                            <LogIn size={18} />
-                                            Login
-                                        </>
+                                            {user ? <><User size={18} /> {user.userId}</> : <><LogIn size={18} /> Login</>}
+                                        </button>
                                     )}
-                                </button>
-                            )}
-                        </div>
-                    )}
+                                </div>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
                 </div>
-            </nav>
+            </motion.nav>
 
-            <LoginModal
-                isOpen={isLoginModalOpen}
-                onClose={() => setIsLoginModalOpen(false)}
-            />
-
-            <UserProfileModal
-                isOpen={isProfileModalOpen}
-                onClose={() => setIsProfileModalOpen(false)}
-            />
-
-            <SetPasswordModal
-                isOpen={showPasswordModal}
-                onClose={() => setShowPasswordModal(false)}
-            />
-
-            <AccessDeniedModal
-                isOpen={showAccessDenied}
-                onClose={() => setShowAccessDenied(false)}
-                role={user?.role || 'student'}
-            />
+            <LoginModal isOpen={isLoginModalOpen} onClose={() => setIsLoginModalOpen(false)} />
+            <UserProfileModal isOpen={isProfileModalOpen} onClose={() => setIsProfileModalOpen(false)} />
+            <SetPasswordModal isOpen={showPasswordModal} onClose={() => setShowPasswordModal(false)} />
+            <AccessDeniedModal isOpen={showAccessDenied} onClose={() => setShowAccessDenied(false)} role={user?.role || 'student'} />
         </>
     );
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { DejaVuSection } from '../components/dejavu/DejaVuSection';
-import { Header } from '../components/layout/Header';
+
 import { Book } from '../components/dejavu/Book';
 import { Bookshelf } from '../components/dejavu/Bookshelf';
 import { PDFViewerModal } from '../components/dejavu/PDFViewerModal';
@@ -53,7 +53,7 @@ export function DejaVuPage() {
 
     return (
         <div className="h-screen flex flex-col bg-[#1a0f0a] overflow-hidden">
-            <Header />
+
 
             <main className="flex-grow pt-24 relative">
                 <div className="absolute top-[71px] left-0 right-0 z-20 pointer-events-none scale-[0.7] origin-top">

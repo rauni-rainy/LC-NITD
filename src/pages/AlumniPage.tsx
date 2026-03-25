@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, ChevronDown, Users, X, Search } from 'lucide-react';
-import { Header, Footer } from '../components/layout';
+import { Footer } from '../components/layout';
 import { SEO } from '../components/SEO';
 import { AlumniCard, AlumniFormModal, AlumniDetailsModal } from '../components/alumni';
 import { alumniService } from '../services/alumniService';
@@ -109,7 +109,7 @@ export function AlumniPage() {
                 title="Alumni - The Literary Circle"
                 description="Meet the past members of The Literary Circle NIT Durgapur."
             />
-            <Header />
+
 
             <main className="pt-32 pb-20">
                 <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
