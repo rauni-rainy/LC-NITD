@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Header, Footer } from '../components/layout';
 import { SEO } from '../components/SEO';
 import { BlogPostCard, BlogPostDetail, CreatePostModal } from '../components/blog';
+import { LoginModal } from '../components/auth';
 import { blogService } from '../services/blogService';
 import { useAuth } from '../context';
 import type { BlogPost } from '../types/blog';
@@ -16,6 +17,7 @@ export function BlogPage() {
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
     const [shareToast, setShareToast] = useState(false);
+    const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
 
     const isPostHolder = !!user && user.role !== 'student' && user.role !== 'LCite';
     const canDeletePost = (post: BlogPost) => {
@@ -149,7 +151,7 @@ export function BlogPage() {
                                 />
                             </div>
 
-                            {user && (
+                            {user ? (
                                 <motion.button
                                     whileHover={{ scale: 1.02 }}
                                     whileTap={{ scale: 0.98 }}
@@ -158,6 +160,16 @@ export function BlogPage() {
                                 >
                                     <PenLine size={18} />
                                     Write a Post
+                                </motion.button>
+                            ) : (
+                                <motion.button
+                                    whileHover={{ scale: 1.02 }}
+                                    whileTap={{ scale: 0.98 }}
+                                    onClick={() => setIsLoginModalOpen(true)}
+                                    className="flex items-center gap-2 px-6 py-3 bg-white border-2 border-primary-600 text-primary-600 hover:bg-primary-50 rounded-xl shadow-md transition-all font-medium whitespace-nowrap"
+                                >
+                                    <PenLine size={18} />
+                                    Login to Post
                                 </motion.button>
                             )}
                         </div>
@@ -237,6 +249,11 @@ export function BlogPage() {
                 isOpen={isCreateModalOpen}
                 onClose={() => setIsCreateModalOpen(false)}
                 onSubmit={handleCreatePost}
+            />
+
+            <LoginModal
+                isOpen={isLoginModalOpen}
+                onClose={() => setIsLoginModalOpen(false)}
             />
 
             <AnimatePresence>
