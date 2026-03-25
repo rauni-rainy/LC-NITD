@@ -191,13 +191,21 @@ export function Header() {
                                     </Link>
                                 </li>
                                 <li>
+                                    <Link
+                                        to="/blog"
+                                        className="font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
+                                    >
+                                        Blog
+                                    </Link>
+                                </li>
+                                <li>
                                     <a
                                         href="https://darkestwhiteblog.wordpress.com/"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
                                     >
-                                        Blog
+                                        Darkest White
                                     </a>
                                 </li>
                                 <li>
@@ -314,6 +322,15 @@ export function Header() {
                                     </Link>
                                 </li>
                                 <li>
+                                    <Link
+                                        to="/blog"
+                                        className="block font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
+                                        onClick={() => setIsMobileMenuOpen(false)}
+                                    >
+                                        Blog
+                                    </Link>
+                                </li>
+                                <li>
                                     <a
                                         href="https://darkestwhiteblog.wordpress.com/"
                                         target="_blank"
@@ -321,7 +338,7 @@ export function Header() {
                                         className="block font-spectral text-gray-700 hover:text-primary-600 transition-colors duration-200"
                                         onClick={() => setIsMobileMenuOpen(false)}
                                     >
-                                        Blog
+                                        Darkest White
                                     </a>
                                 </li>
                                 <li>

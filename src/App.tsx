@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { HashRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context';
-import { HomePage, NitmunxivPage, AuditionsPage, MembersDashboardPage, DejaVuPage, AlumniPage, TeamPage, VervePage, CheckpointCompletedPage } from './pages';
+import { HomePage, NitmunxivPage, AuditionsPage, MembersDashboardPage, DejaVuPage, AlumniPage, TeamPage, VervePage, CheckpointCompletedPage, BlogPage } from './pages';
 import { migrateTeamMembersToFirestore } from './firebase/migrateTeam';
 
 function App() {
@@ -22,6 +22,7 @@ function App() {
           <Route path="/nitmunxiv" element={<NitmunxivPage />} />
           <Route path="/verve" element={<VervePage />} />
           <Route path="/checkpoint-completed/:id" element={<CheckpointCompletedPage />} />
+          <Route path="/blog" element={<BlogPage />} />
         </Routes>
       </HashRouter>
     </AuthProvider>
