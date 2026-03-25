@@ -165,7 +165,7 @@ export function QuestionsList({ user, onClose }: QuestionsListProps) {
                         <div className="flex justify-between items-center">
                             <div>
                                 <h1 className="text-xl md:text-3xl text-black font-bold tracking-tighter uppercase mb-1">
-                                    Subject: Audition Protocol
+                                    Subject: Membership Drive Protocol
                                 </h1>
                                 <p className="text-[#5c4b2b] text-xs md:text-sm tracking-widest">
                                     REF: AQ-{new Date().getFullYear()}-LC // TOP SECRET

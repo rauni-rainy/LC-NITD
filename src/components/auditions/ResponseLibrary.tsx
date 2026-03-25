@@ -637,7 +637,7 @@ function DossierReader({ dossier, onClose, onRefresh }: { dossier: Dossier, onCl
 
                                 <div className="mt-4 pt-4 border-t-2 border-red-800/80 flex justify-between items-center">
                                     <div className="text-[10px] text-red-800/40 font-mono uppercase tracking-widest hidden md:block">
-                                        LC-AUDITION-REPORT-{new Date().getFullYear()}
+                                        LC-MEMBERSHIP-REPORT-{new Date().getFullYear()}
                                     </div>
                                     <div className="flex gap-4">
                                         {reportPage > 0 && (

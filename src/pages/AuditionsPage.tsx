@@ -37,7 +37,7 @@ function VideoBackground() {
 
 
 
-const TITLE_LINES = ["LITERARY", "CIRCLE", "AUDITIONS"];
+const TITLE_LINES = ["LITERARY", "CIRCLE", "MEMBERSHIP", "DRIVE"];
 const TITLE_TEXT = TITLE_LINES.join("");
 const LETTER_DELAY = 120;
 
@@ -310,7 +310,7 @@ export function AuditionsPage() {
                     <div className="min-h-screen bg-black/40 relative z-10">
                         <SEO
                             title="Join the Circle"
-                            description="Auditions for The Literary Circle, NIT Durgapur. Join the premier literary society!"
+                            description="Membership Drive for The Literary Circle, NIT Durgapur. Join the premier literary society!"
                             url="https://www.lcnitd.co.in/#/auditions"
                         />
                         <LoadingAnimation onComplete={() => setAnimationComplete(true)} />
@@ -329,7 +329,7 @@ export function AuditionsPage() {
                 <div className="min-h-screen bg-black/50 relative z-10">
                     <SEO
                         title="Join the Circle"
-                        description="Auditions for The Literary Circle, NIT Durgapur. Join the premier literary society!"
+                        description="Membership Drive for The Literary Circle, NIT Durgapur. Join the premier literary society!"
                         url="https://www.lcnitd.co.in/#/auditions"
                     />
                     <PersistentTitle />
@@ -389,8 +389,8 @@ export function AuditionsPage() {
             <VideoBackground />
             <div className="min-h-screen bg-black/50 relative z-10">
                 <SEO
-                    title="Auditions Closed - The Literary Circle"
-                    description="Auditions for The Literary Circle, NIT Durgapur are now closed. Stay tuned for our upcoming events!"
+                    title="Membership Drive Closed - The Literary Circle"
+                    description="Membership Drive for The Literary Circle, NIT Durgapur is now closed. Stay tuned for our upcoming events!"
                     url="https://www.lcnitd.co.in/#/auditions"
                 />
                 <PersistentTitle />
@@ -408,7 +408,7 @@ export function AuditionsPage() {
                                 </h2>
                             </div>
                             <p className="text-amber-200/90 font-spectral mb-8 text-lg leading-relaxed">
-                                The Circle has expanded. Auditions are over. But don't lose heart! We can be connected through our events. Hope to see you there!
+                                The Circle has expanded. The Membership Drive is over. But don't lose heart! We can be connected through our events. Hope to see you there!
                             </p>
                         </div>
                     </motion.div>

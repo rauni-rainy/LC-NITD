@@ -18,7 +18,7 @@ const FLOORS = [
     { id: 2, name: 'NITMUN', component: NitmunFloor },
     { id: 3, name: 'Humans', component: HumansFloor },
     { id: 4, name: 'Yearbook', component: YearbookFloor },
-    { id: 5, name: 'Auditions', component: AuditionsFloor },
+    { id: 5, name: 'Membership Drive', component: AuditionsFloor },
     { id: 6, name: 'Déjà Vu', component: DejaVuFloor },
     { id: 7, name: 'Legacy', component: PeopleFloor },
     { id: 8, name: 'Blog', component: BlogFloor },

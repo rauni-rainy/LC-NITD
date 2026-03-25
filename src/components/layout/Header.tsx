@@ -117,8 +117,8 @@ export function Header() {
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
                 className={`fixed top-4 left-1/2 -translate-x-1/2 w-[98%] max-w-[1400px] z-50 transition-all duration-500 rounded-full border ${isScrolled
-                        ? 'bg-black/60 backdrop-blur-xl border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] py-2'
-                        : 'bg-black/40 backdrop-blur-lg border-white/5 py-4'
+                    ? 'bg-black/60 backdrop-blur-xl border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] py-2'
+                    : 'bg-black/40 backdrop-blur-lg border-white/5 py-4'
                     }`}
             >
                 <div className="px-4 md:px-8">
@@ -152,7 +152,7 @@ export function Header() {
                                 </li>
                                 <li>
                                     <Link to="/auditions" className={`lift-component interaction-spotlight group ${isActive('/auditions') ? 'text-white bg-white/10 shadow-[0_0_15px_rgba(14,165,233,0.3)]' : ''}`}>
-                                        <span className="relative z-10">Auditions</span>
+                                        <span className="relative z-10">Membership Drive</span>
                                     </Link>
                                 </li>
                                 <li>
@@ -193,8 +193,8 @@ export function Header() {
                                     <button
                                         onClick={handleAuthButtonClick}
                                         className={`lift-component group flex items-center gap-2 px-4 py-2 font-medium rounded-full transition-all duration-300 overflow-hidden ${user
-                                                ? 'bg-white/10 border-white/20 text-white'
-                                                : 'bg-primary-600/80 border-primary-500/50 text-white hover:bg-primary-500'
+                                            ? 'bg-white/10 border-white/20 text-white'
+                                            : 'bg-primary-600/80 border-primary-500/50 text-white hover:bg-primary-500'
                                             }`}
                                     >
                                         <div className="relative z-10 flex items-center gap-2">
@@ -238,7 +238,7 @@ export function Header() {
                                 <div className="pt-6 pb-4 mt-4 border-t border-white/10 space-y-2">
                                     <Link to="/verve" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Verve</Link>
                                     <Link to="/nitmunxiv" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">NITMUN</Link>
-                                    <Link to="/auditions" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Auditions</Link>
+                                    <Link to="/auditions" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Membership Drive</Link>
                                     <Link to="/dejavu" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Déjà Vu</Link>
                                     <Link to="/team" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Team</Link>
                                     <Link to="/alumni" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Alumni</Link>
