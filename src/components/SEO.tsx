@@ -12,7 +12,7 @@ interface SEOProps {
 export const SEO = ({
     title,
     description,
-    image = "https://www.lcnitd.co.in/images/team/lcmeta.png",
+    image = "https://www.lcnitd.co.in/images/team/lc_share_new.jpg",
     url = "https://www.lcnitd.co.in/",
     keywords = [],
     schema
