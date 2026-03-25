@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, ChevronDown, Users } from 'lucide-react';
-import { Header, Footer } from '../components/layout';
+import { Footer } from '../components/layout';
 import { SEO } from '../components/SEO';
 import { TeamCard, TeamFormModal } from '../components/team';
 import { teamService } from '../services/teamService';
@@ -79,7 +79,7 @@ export function TeamPage() {
                 title="Our Team - The Literary Circle"
                 description="Meet the current members of The Literary Circle NIT Durgapur."
             />
-            <Header />
+
 
             <main className="pt-32 pb-20">
                 <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">

@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PenLine, BookOpen, Search } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Header, Footer } from '../components/layout';
+import { Footer } from '../components/layout';
 import { SEO } from '../components/SEO';
 import { BlogPostCard, BlogPostDetail, CreatePostModal } from '../components/blog';
 import { LoginModal } from '../components/auth';
@@ -142,7 +142,7 @@ export function BlogPage() {
                 description="Read and share stories, thoughts, and ideas with the Literary Circle community at NIT Durgapur."
                 keywords={["Literary Circle Blog", "LC Blog", "NIT Durgapur Blog", "Student Blog", "Creative Writing"]}
             />
-            <Header />
+
 
             <main className="pt-28 pb-16">
                 <section className="container-main text-center mb-12">

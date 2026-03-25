@@ -5,7 +5,7 @@ import { ChevronDown, Users, AlertTriangle } from 'lucide-react';
 import { db } from '../firebase';
 import { useAuth } from '../context';
 import type { UserData } from '../context/AuthContext';
-import { Header, Footer } from '../components/layout';
+import { Footer } from '../components/layout';
 import { MemberCard, MemberDetailsModal } from '../components/members';
 import { SEO } from '../components/SEO';
 
@@ -18,7 +18,7 @@ function AccessDenied({ role }: { role: string }) {
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
-            <Header />
+
             <SEO
                 title="Access Denied - The Literary Circle"
                 description="Members dashboard access restricted."
@@ -176,7 +176,7 @@ export function MembersDashboardPage() {
                 title="Members Dashboard - The Literary Circle"
                 description="Admin dashboard for managing Literary Circle members."
             />
-            <Header />
+
 
             <main className="pt-32 pb-20">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
