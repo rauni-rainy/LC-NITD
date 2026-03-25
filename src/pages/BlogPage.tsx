@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { PenLine, BookOpen, Search } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Header, Footer } from '../components/layout';
@@ -11,6 +12,7 @@ import type { BlogPost } from '../types/blog';
 
 export function BlogPage() {
     const { user } = useAuth();
+    const [searchParams, setSearchParams] = useSearchParams();
     const [posts, setPosts] = useState<BlogPost[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
@@ -39,6 +41,16 @@ export function BlogPage() {
     useEffect(() => {
         loadPosts();
     }, [loadPosts]);
+
+    useEffect(() => {
+        const postIdToOpen = searchParams.get('post');
+        if (postIdToOpen && posts.length > 0) {
+            const post = posts.find(p => p.id === postIdToOpen);
+            if (post && selectedPost?.id !== postIdToOpen) {
+                setSelectedPost(post);
+            }
+        }
+    }, [searchParams, posts, selectedPost?.id]);
 
     const handleCreatePost = async (title: string, content: string) => {
         if (!user) return;
@@ -84,12 +96,21 @@ export function BlogPage() {
         await blogService.deletePost(postId);
         setPosts(prev => prev.filter(p => p.id !== postId));
         if (selectedPost?.id === postId) {
-            setSelectedPost(null);
+            handleCloseModal();
+        }
+    };
+
+    const handleCloseModal = () => {
+        setSelectedPost(null);
+        if (searchParams.has('post')) {
+            const newParams = new URLSearchParams(searchParams);
+            newParams.delete('post');
+            setSearchParams(newParams, { replace: true });
         }
     };
 
     const handleShare = async (post: BlogPost) => {
-        const url = `${window.location.origin}${window.location.pathname}#/blog`;
+        const url = `${window.location.origin}${window.location.pathname}#/blog?post=${post.id}`;
         const text = `Check out "${post.title}" on The Literary Circle's Blog!`;
 
         if (navigator.share) {
@@ -236,7 +257,7 @@ export function BlogPage() {
                         currentUserName={user?.name || user?.userId}
                         currentUserRole={user?.role}
                         isLoggedIn={!!user}
-                        onClose={() => setSelectedPost(null)}
+                        onClose={handleCloseModal}
                         onLike={handleLike}
                         onDelete={canDeletePost(selectedPost) ? handleDelete : undefined}
                         onShare={handleShare}
