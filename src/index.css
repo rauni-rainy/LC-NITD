@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;1,300&family=Merriweather:wght@300;400;700&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Cormorant:ital,wght@0,300;0,400;0,600;1,300&family=Merriweather:wght@300;400;700&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&display=swap');
 
 @import "tailwindcss";
 
@@ -26,6 +26,9 @@
 
   --animate-fade-in: fadeIn 0.5s ease-in-out;
   --animate-fade-up: fadeUp 0.6s ease-out;
+
+  --font-family-bebas: 'Bebas Neue', sans-serif;
+  --font-family-space-grotesk: 'Space Grotesk', sans-serif;
 }
 
 @keyframes fadeIn {
@@ -98,6 +101,77 @@
   .font-antonio {
     font-family: 'Antonio', sans-serif;
   }
+
+  .font-bebas {
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
+  .font-space-grotesk {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+/* ============ WILD MAIN PAGE ANIMATIONS ============ */
+
+@keyframes glitch-clip-1 {
+  0%, 90%, 100% { clip-path: inset(0 0 100% 0); opacity: 0; }
+  91% { clip-path: inset(10% 0 60% 0); opacity: 0.8; transform: translateX(-6px); }
+  93% { clip-path: inset(50% 0 20% 0); opacity: 0.8; transform: translateX(6px); }
+  95% { clip-path: inset(30% 0 40% 0); opacity: 0.8; transform: translateX(-4px); }
+  97% { clip-path: inset(0 0 100% 0); opacity: 0; }
+}
+
+@keyframes glitch-clip-2 {
+  0%, 88%, 100% { clip-path: inset(0 0 100% 0); opacity: 0; }
+  89% { clip-path: inset(60% 0 10% 0); opacity: 0.6; transform: translateX(4px); }
+  91% { clip-path: inset(20% 0 50% 0); opacity: 0.6; transform: translateX(-4px); }
+  93% { clip-path: inset(0 0 100% 0); opacity: 0; }
+}
+
+@keyframes neon-pulse {
+  0%, 100% { text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 40px currentColor; }
+  50% { text-shadow: 0 0 5px currentColor, 0 0 10px currentColor; }
+}
+
+@keyframes rgb-shift {
+  0% { filter: hue-rotate(0deg) saturate(1.5); }
+  33% { filter: hue-rotate(120deg) saturate(2); }
+  66% { filter: hue-rotate(240deg) saturate(1.5); }
+  100% { filter: hue-rotate(360deg) saturate(1.5); }
+}
+
+@keyframes scanline-move {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.animate-neon-pulse {
+  animation: neon-pulse 2s ease-in-out infinite;
+}
+
+.animate-rgb-shift {
+  animation: rgb-shift 4s linear infinite;
+}
+
+/* Glitch text utility */
+.glitch-text {
+  position: relative;
+}
+.glitch-text::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: #e94560;
+  animation: glitch-clip-1 6s infinite;
+  pointer-events: none;
+}
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: #0ea5e9;
+  animation: glitch-clip-2 6s infinite;
+  pointer-events: none;
 }
 
 @keyframes marquee {

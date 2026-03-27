@@ -1,155 +1,240 @@
-import { motion } from 'framer-motion';
-import { PenTool, Feather, BookOpen } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
-interface FloorProps {
-    isActive: boolean;
+interface FloorProps { isActive: boolean; }
+
+const MARQUEE_ROW = Array(12).fill('THE LITERARY CIRCLE • EST. 1994 • TRANSCEND THE ORDINARY • ').join('');
+
+// Vertical scrolling columns — relatable club content
+const COL1 = ['VERVE', 'NITMUN', 'HUMANS OF NITD', 'YEARBOOK', 'TEDX', 'DARKEST WHITE', 'VERVE', 'NITMUN', 'HUMANS OF NITD', 'YEARBOOK', 'TEDX', 'DARKEST WHITE'];
+const COL2 = ['debates', 'open mics', 'poetry', 'articles', 'stories', 'memories', 'debates', 'open mics', 'poetry', 'articles', 'stories', 'memories'];
+const COL3 = ['CREATIVE', 'LITERARY', 'EXPRESSION', 'IDEAS', 'CONFLUENCE', 'CREATIVE', 'LITERARY', 'EXPRESSION', 'IDEAS', 'CONFLUENCE'];
+const COL4 = ['Since 1994', 'The Club', 'The Circle', 'Since 1994', 'The Club', 'The Circle', 'Since 1994', 'The Club'];
+
+function VerticalMarquee({ words, duration, direction = 1, color = '#ffffff', size = 'text-sm', className = '' }: {
+  words: string[]; duration: number; direction?: 1 | -1; color?: string; size?: string; className?: string;
+}) {
+  const items = [...words, ...words]; // duplicate for seamless loop
+  return (
+    <div className="overflow-hidden h-full flex flex-col">
+      <motion.div
+        className={`flex flex-col gap-3 ${className}`}
+        animate={{ y: direction === 1 ? [0, '-50%'] : ['-50%', 0] }}
+        transition={{ duration, repeat: Infinity, ease: 'linear' }}
+        style={{ willChange: 'transform' }}
+      >
+        {items.map((w, i) => (
+          <div
+            key={i}
+            className={`font-staatliches uppercase tracking-wide whitespace-nowrap ${size} select-none`}
+            style={{ color, opacity: 0.06 + (i % 3) * 0.04 }}
+          >
+            {w}
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  );
 }
 
 export function LobbyFloor({ isActive }: FloorProps) {
-    return (
-        <div className="w-full h-full relative bg-dark-100 flex flex-col justify-center overflow-hidden">
-            {/* Ambient Background Grid pattern */}
-            <div className="absolute inset-0 z-0 opacity-20"
-                style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)', backgroundSize: '40px 40px' }}
-            />
+  const [isAboutModalOpen, setIsAboutModalOpen] = useState(false);
 
-            {/* Literary 3D Floating Elements */}
-            <div className="absolute inset-0 z-10 pointer-events-none">
-                {/* Giant Fountain Pen */}
-                <motion.div
-                    className="absolute top-[10%] left-[5%] text-white/10"
-                    animate={{ y: [0, -40, 0], rotateZ: [-15, -5, -15], rotateY: [0, 20, 0] }}
-                    transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-                    style={{ transformStyle: 'preserve-3d', perspective: '1000px' }}
-                >
-                    <PenTool size={300} strokeWidth={0.5} />
-                </motion.div>
+  return (
+    <div className="w-full h-full relative overflow-hidden flex flex-col md:flex-row pt-12 md:pt-20" style={{ background: '#1a1614' }}>
 
-                {/* Floating Feather */}
-                <motion.div
-                    className="absolute bottom-[20%] right-[10%] text-white/5"
-                    animate={{ y: [0, 50, 0], rotateZ: [10, 25, 10], x: [0, -30, 0] }}
-                    transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-                >
-                    <Feather size={400} strokeWidth={0.5} />
-                </motion.div>
+      {/* ── HORIZONTAL MARQUEE BG (subtle) ── */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-[0.04] z-0 flex flex-col justify-around py-16">
+        <div className="whitespace-nowrap text-[#fcc201] text-6xl md:text-8xl font-staatliches uppercase animate-marquee">{MARQUEE_ROW}</div>
+        <div className="whitespace-nowrap text-[#e08585] text-5xl md:text-7xl font-staatliches uppercase animate-marquee-slow" style={{ animationDirection: 'reverse' }}>{MARQUEE_ROW}</div>
+        <div className="whitespace-nowrap text-[#974B60] text-6xl font-staatliches uppercase animate-marquee-slower">{MARQUEE_ROW}</div>
+      </div>
 
-                {/* Open Book Wireframe */}
-                <motion.div
-                    className="absolute bottom-[5%] left-[20%] text-[#0ea5e9]/10"
-                    animate={{ y: [0, 20, 0], rotateX: [20, 40, 20], rotateZ: [-10, 10, -10] }}
-                    transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
-                    style={{ transformStyle: 'preserve-3d', perspective: '1000px' }}
-                >
-                    <BookOpen size={250} strokeWidth={0.5} />
-                </motion.div>
+      {/* GRAIN REMOVED FOR PERFORMANCE */}
 
-                {/* Giant Quotes */}
-                <motion.div
-                    className="absolute top-[30%] right-[25%] text-[#fcd34d] font-merriweather font-black text-[20rem] opacity-5 leading-none select-none"
-                    animate={{ y: [0, 30, 0], rotate: [0, 10, 0] }}
-                    transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-                >
-                    "
-                </motion.div>
+      {/* ── LEFT COLUMN ── */}
+      <div className="relative z-10 flex flex-col justify-start md:justify-between px-6 md:px-10 pt-16 md:pt-4 pb-2 md:pb-32 w-full md:w-[50%] shrink-0 gap-4 md:gap-0">
 
-                <motion.div
-                    className="absolute top-[50%] left-[10%] text-[#fcd34d] font-merriweather font-black text-[25rem] opacity-5 leading-none select-none hover:rotate-180 transition-all duration-[3000ms]"
-                    animate={{ y: [0, -20, 0], scale: [1, 1.05, 1] }}
-                    transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-                >
-                    "
-                </motion.div>
-            </div>
+        {/* Top tag removed */}
 
-            {/* Brutalist 3D Elements */}
-            <div className="absolute inset-0 z-15 pointer-events-none overflow-hidden mix-blend-difference">
-                {/* Asterisk */}
-                <motion.div
-                    className="absolute top-[20%] left-[30%] text-[#f0f0f0] font-black text-[12rem] md:text-[20rem] leading-none select-none opacity-20 filter drop-shadow-[10px_10px_0_#e94560]"
-                    animate={{ rotateZ: 360, scale: [1, 1.1, 1] }}
-                    transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-                >
-                    *
-                </motion.div>
-
-                {/* Wireframe Cylinder representation (CSS 3D) */}
-                <motion.div
-                    className="absolute bottom-[25%] left-[5%] w-32 h-64 border-[3px] border-primary-500 rounded-full opacity-40 select-none hidden md:block"
-                    animate={{ rotateX: 360, rotateY: 180, x: [0, 40, 0] }}
-                    transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-                    style={{ transformStyle: 'preserve-3d', perspective: '1000px' }}
-                />
-
-                {/* Raw Typography Block */}
-                <motion.div
-                    className="absolute top-[15%] right-[20%] border-4 border-[#e0f2fe] bg-transparent text-[#e0f2fe] p-4 text-4xl md:text-6xl font-antonio font-black uppercase tracking-tighter opacity-30 select-none"
-                    animate={{ y: [0, -30, 0], rotateZ: [-5, 5, -5] }}
-                    transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-                >
-                    [ CREATE ]
-                </motion.div>
-
-                {/* Overlapping Outline Cube */}
-                <motion.div
-                    className="absolute bottom-[10%] right-[30%] w-48 h-48 border-4 border-[#fcd34d] opacity-20 hidden md:block"
-                    animate={{ rotateZ: 360, rotateX: 360 }}
-                    transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-                />
-            </div>
-
-            {/* Glassmorphic Central Plate */}
+        {/* Giant title */}
+        <div className="md:flex-1 flex flex-col justify-start md:justify-center pb-2 md:pb-8">
+          <div className="overflow-hidden">
             <motion.div
-                className="relative z-20 flex flex-col items-center justify-center text-center px-4"
-                initial={{ opacity: 0, filter: 'blur(20px)', y: 30 }}
-                animate={isActive ? { opacity: 1, filter: 'blur(0px)', y: 0 } : { opacity: 0, filter: 'blur(20px)', y: 30 }}
-                transition={{ duration: 1.2, delay: 0.3 }}
+              className="font-staatliches text-white uppercase leading-[0.82]"
+              style={{ fontSize: 'clamp(3.5rem, 11vw, 10.5rem)' }}
+              initial={{ y: '110%' }}
+              animate={isActive ? { y: 0 } : { y: '110%' }}
+              transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1], delay: 0.06 }}
             >
-                <div className="bg-black/40 backdrop-blur-xl border border-white/10 p-10 md:p-16 rounded-[3rem] shadow-[0_30px_60px_rgba(0,0,0,0.6)] max-w-5xl w-full mx-4 pointer-events-none">
-                    <h1 className="text-5xl md:text-8xl font-merriweather font-bold text-white mb-6 drop-shadow-lg tracking-tight">
-                        The Literary Circle
-                    </h1>
-                    <p className="text-xl md:text-3xl font-spectral text-gray-300 max-w-3xl mx-auto leading-relaxed italic">
-                        "Encouraging creativity, free thought, and the exchange of extraordinary ideas since 1994."
-                    </p>
-                    <div className="mt-10 flex flex-wrap justify-center gap-4">
-                        <div className="px-6 py-2 border border-white/20 rounded-full text-white/80 font-spectral text-xs md:text-sm tracking-widest uppercase bg-white/5 backdrop-blur-sm">
-                            NIT Durgapur
-                        </div>
-                    </div>
+              The Literary
+            </motion.div>
+          </div>
+          <div className="overflow-hidden mb-5 md:mb-8">
+            <motion.div
+              className="font-staatliches uppercase leading-[0.82]"
+              style={{ fontSize: 'clamp(3.5rem, 11vw, 10.5rem)', color: '#fcc201' }}
+              initial={{ y: '110%' }}
+              animate={isActive ? { y: 0 } : { y: '110%' }}
+              transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1], delay: 0.18 }}
+            >
+              Circle
+            </motion.div>
+          </div>
+
+          <motion.div
+            className="flex items-center gap-3 md:gap-4 mb-5 md:mb-8"
+            initial={{ opacity: 0, y: 10 }}
+            animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
+             <span className="font-staatliches text-lg md:text-3xl tracking-widest text-[#fcc201] uppercase border-[2px] border-[#fcc201] px-3 md:px-4 py-1">EST. 1994</span>
+             <div className="h-px bg-[#fcc201]/30 flex-1 max-w-[120px]" />
+          </motion.div>
+
+
+          {/* CTAs (Desktop) & Paragraph (Mobile) */}
+          <motion.div
+            className="flex flex-col md:flex-row md:flex-wrap gap-2 md:gap-3 w-full md:w-auto justify-start"
+            initial={{ opacity: 0, y: 10 }}
+            animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+          >
+            <div className="hidden md:flex flex-1 md:flex-none min-w-0">
+              <Link to="/verve" className="w-full">
+                <div className="w-full h-full flex items-center justify-center text-center font-staatliches text-[13px] sm:text-base md:text-xl tracking-widest uppercase px-1 md:px-7 py-2.5 md:py-3 bg-[#fcc201] text-black border-[3px] md:border-[4px] border-black shadow-[3px_4px_0_#000] md:shadow-[5px_6px_0_#000] hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[5px_6px_0_#000] md:hover:shadow-[7px_8px_0_#000] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all duration-150 whitespace-nowrap">
+                  Explore Verve
                 </div>
-            </motion.div>
-
-            {/* Scroll Indicator */}
-            <motion.div
-                className="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center opacity-80"
-                initial={{ opacity: 0 }}
-                animate={isActive ? { opacity: 0.8 } : { opacity: 0 }}
-                transition={{ delay: 1.5, duration: 1 }}
-            >
-                <span className="text-xs uppercase tracking-widest text-[#0ea5e9] font-bold mb-4 font-spectral animate-pulse">
-                    Scroll to Descend
-                </span>
-                <motion.div
-                    className="w-0.5 h-16 bg-gradient-to-b from-[#0ea5e9] to-transparent rounded-full"
-                    animate={{ y: [0, 15, 0] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                />
-            </motion.div>
-
-            {/* Ambient Lighting Background */}
-            <div className="absolute inset-0 z-0 pointer-events-none">
-                <motion.div
-                    className="absolute top-[10%] left-[20%] w-[30rem] h-[30rem] bg-primary-900/30 rounded-full filter blur-[100px] mix-blend-screen"
-                    animate={{ x: [0, 50, 0], y: [0, -50, 0] }}
-                    transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-                />
-                <motion.div
-                    className="absolute bottom-[20%] right-[10%] w-[40rem] h-[40rem] bg-blue-900/20 rounded-full filter blur-[120px] mix-blend-screen"
-                    animate={{ x: [0, -50, 0], y: [0, 50, 0], scale: [1, 1.2, 1] }}
-                    transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-                />
+              </Link>
             </div>
+            
+            <div className="hidden md:flex flex-1 md:flex-none min-w-0">
+              <Link to="/nitmunxiv" className="w-full">
+                <div className="w-full h-full flex items-center justify-center text-center font-staatliches text-[13px] sm:text-base md:text-xl tracking-widest uppercase px-1 md:px-7 py-2.5 md:py-3 border-[3px] md:border-[4px] border-white/20 text-white hover:border-[#e08585] hover:text-[#e08585] transition-all duration-150 whitespace-nowrap">
+                  NITMUN XIV
+                </div>
+              </Link>
+            </div>
+
+            {/* Mobile Paragraph */}
+            <div className="md:hidden mt-0 pr-2">
+              <p className="font-antonio text-zinc-300 text-[14px] sm:text-[15px] leading-relaxed text-justify" style={{ textJustify: 'inter-word' }}>
+                Literary Circle is NIT Durgapur's oldest student body, established back in 1994—a time before the concept of clubs even existed here. Today, it remains a premier space for creative expression beyond technical academia. We host Verve - Eastern India's largest literary-cum-youth festival, now in its 20th edition, alongside initiatives like our blogs, The Darkest White, Humans of NIT Durgapur, the annual yearbook, and TEDxNITDurgapur. 
+              </p>
+            </div>
+          </motion.div>
         </div>
-    );
+      </div>
+
+      {/* ── RIGHT COLUMN — Vertical scrolling word columns + manifesto ── */}
+      <motion.div
+        className="relative z-10 flex-1 flex flex-col overflow-hidden"
+        initial={{ opacity: 0 }}
+        animate={isActive ? { opacity: 1 } : { opacity: 0 }}
+        transition={{ duration: 1, delay: 0.5 }}
+      >
+        {/* Vertical word columns */}
+        <div className="flex-1 flex gap-4 px-4 py-6 overflow-hidden relative">
+
+          {/* Fade edges top & bottom */}
+          <div className="absolute inset-x-0 top-0 h-24 z-10 pointer-events-none"
+            style={{ background: 'linear-gradient(to bottom, #1a1614, transparent)' }} />
+          <div className="absolute inset-x-0 bottom-0 h-24 z-10 pointer-events-none"
+            style={{ background: 'linear-gradient(to top, #1a1614, transparent)' }} />
+
+          {/* Col 1 — big gold Staatliches, slow down */}
+          <div className="flex-1">
+            <VerticalMarquee words={COL1} duration={18} direction={1} color="#fcc201" size="text-2xl md:text-5xl" />
+          </div>
+
+          {/* Col 2 — small Antonio, medium speed, opposite */}
+          <div className="flex-1">
+            <VerticalMarquee words={COL2} duration={14} direction={-1} color="#e08585" size="text-base md:text-xl" />
+          </div>
+
+          {/* Col 3 — medium Staat., fast */}
+          <div className="flex-1">
+            <VerticalMarquee words={COL3} duration={22} direction={1} color="#974B60" size="text-xl md:text-3xl" />
+          </div>
+
+          {/* Col 4 — tiny Antonio, slowest, opposite */}
+          <div className="hidden md:block flex-1">
+            <VerticalMarquee words={COL4} duration={11} direction={-1} color="#c9a840" size="text-sm md:text-lg" />
+          </div>
+
+          {/* ── Centered manifesto card on top of columns ── */}
+          <div className="absolute inset-0 flex items-center justify-center z-20 px-4 md:px-8 pb-12 md:pb-0">
+            <motion.div
+              className="bg-[#1a1614]/95 backdrop-blur-md border-[3px] md:border-[4px] border-black shadow-[6px_8px_0_#000] md:shadow-[8px_10px_0_#000] p-5 md:p-10 w-full max-w-lg hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[8px_10px_0_#fcc201] md:hover:shadow-[10px_12px_0_#fcc201] transition-all duration-300 relative group"
+              initial={{ opacity: 0, scale: 0.88, y: 16 }}
+              animate={isActive ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.88, y: 16 }}
+              transition={{ duration: 0.7, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <div className="absolute -top-3 -right-3 w-5 h-5 md:w-6 md:h-6 bg-[#fcc201] border-[2px] border-black rotate-12 group-hover:rotate-45 transition-transform" />
+
+              <div className="font-antonio text-[#fcc201] text-[10px] md:text-sm tracking-[0.3em] uppercase mb-3 opacity-90 border-b border-[#fcc201]/30 pb-1 md:pb-2 inline-block">Our Identity</div>
+
+              {/* Desktop view: original paragraph */}
+              <p className="hidden md:block font-antonio text-zinc-300 text-[17px] leading-relaxed mb-6 text-justify" style={{ textJustify: 'inter-word' }}>
+                Literary Circle is NIT Durgapur's oldest student body, established back in 1994—a time before the concept of clubs even existed here. Today, it remains a premier space for creative expression beyond technical academia. We host Verve - Eastern India's largest literary-cum-youth festival, now in its 20th edition, alongside initiatives like our blogs, The Darkest White, Humans of NIT Durgapur, the annual yearbook, and TEDxNITDurgapur. 
+              </p>
+              
+              <div className="bg-[#232020] p-3 md:p-4 border-l-[4px] border-[#e08585]">
+                 <p className="font-staatliches text-[#e08585] text-lg sm:text-xl md:text-2xl leading-none tracking-wide">
+                   A confluence of ideas, stories, and creativity, we give every student a chance to transcend the ordinary.
+                 </p>
+              </div>
+
+            </motion.div>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* ── ABOUT LITERARY CIRCLE MODAL ── */}
+      <AnimatePresence>
+        {isAboutModalOpen && (
+          <motion.div
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setIsAboutModalOpen(false)}
+          >
+            <motion.div
+              className="bg-[#1a1614] border-[4px] border-[#fcc201] shadow-[10px_12px_0_#000] p-8 md:p-12 w-full max-w-2xl relative"
+              initial={{ scale: 0.9, y: 20, opacity: 0 }}
+              animate={{ scale: 1, y: 0, opacity: 1 }}
+              exit={{ scale: 0.9, y: 20, opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setIsAboutModalOpen(false)}
+                className="absolute top-4 right-4 text-[#fcc201] hover:text-white transition-colors"
+                aria-label="Close modal"
+              >
+                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+              
+              <h2 className="font-staatliches text-3xl md:text-5xl text-[#fcc201] mb-6 uppercase tracking-wider">About Literary Circle</h2>
+              
+              <p className="font-antonio text-zinc-300 text-lg md:text-xl leading-relaxed text-justify mb-6">
+                Literary Circle is NIT Durgapur's oldest student body, established back in 1994—a time before the concept of clubs even existed here. Today, it remains a premier space for creative expression beyond technical academia. We host Verve - Eastern India's largest literary-cum-youth festival, now in its 20th edition, alongside initiatives like our blogs, The Darkest White, Humans of NIT Durgapur, the annual yearbook, and TEDxNITDurgapur.
+              </p>
+
+              <div className="bg-[#232020] p-5 border-l-[4px] border-[#e08585]">
+                 <p className="font-staatliches text-[#e08585] text-xl md:text-2xl leading-none tracking-wide">
+                   A confluence of ideas, stories, and creativity, we give every student a chance to transcend the ordinary.
+                 </p>
+              </div>
+
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
 }

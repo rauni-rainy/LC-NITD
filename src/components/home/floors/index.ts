@@ -7,3 +7,7 @@ export { PeopleFloor } from './PeopleFloor';
 export { BlogFloor } from './BlogFloor';
 export { HumansFloor } from './HumansFloor';
 export { YearbookFloor } from './YearbookFloor';
+export { TedxFloor } from './TedxFloor';
+export { PromFloor } from './PromFloor';
+export { TechLegacyFloor } from './TechLegacyFloor';
+

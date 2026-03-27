@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import confetti from 'canvas-confetti';
 import { Target, CheckCircle2 } from 'lucide-react';
 
 // Reverse lookup: URL code → human-readable checkpoint label
@@ -29,7 +28,16 @@ export function CheckpointCompletedPage() {
     // Resolve the URL code to a readable checkpoint label
     const checkpointLabel = id ? (CODE_TO_CHECKPOINT[id] ?? null) : null;
 
-    const triggerConfetti = () => {
+    const triggerConfetti = async () => {
+        let confetti: any;
+        try {
+            // new Function skips Vite's static import analysis entirely.
+            const dynamicImport = new Function('specifier', 'return import(specifier)');
+            const mod = await dynamicImport('canvas-confetti');
+            confetti = mod.default ?? mod;
+        } catch {
+            return; // canvas-confetti not installed — confetti just won't fire
+        }
         const duration = 3000;
         const animationEnd = Date.now() + duration;
         const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
