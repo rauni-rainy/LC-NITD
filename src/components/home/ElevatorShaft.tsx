@@ -15,6 +15,7 @@ import {
     PromFloor,
     TechLegacyFloor
 } from './floors';
+import { Footer } from '../layout';
 
 const FLOORS = [
     { id: 0, name: 'Lobby', component: LobbyFloor },
@@ -137,6 +138,11 @@ export function ElevatorShaft() {
                         <floor.component isActive={currentFloor === index} />
                     </FloorSection>
                 ))}
+                
+                {/* ── FOOTER FLOOR ── */}
+                <div className="w-full snap-start relative h-auto min-h-[50vh]">
+                    <Footer />
+                </div>
             </div>
         </div>
     );

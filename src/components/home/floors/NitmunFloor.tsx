@@ -147,7 +147,7 @@ export function NitmunFloor({ isActive }: { isActive: boolean }) {
           >
             <div className="absolute top-0 -left-[14px] w-6 h-[2px] bg-[#fcc201]" />
             <div className="absolute bottom-0 -left-[14px] w-6 h-[2px] bg-[#fcc201]" />
-            Initiated in <span className="text-white font-bold">2011</span>, NITMUN is a premier global forum for formidable delegates. Evolving from a humble <a href="https://www.facebook.com/nitmun/" target="_blank" rel="noopener noreferrer" className="text-[#fcc201] hover:underline underline-offset-4 font-bold tracking-wide">Facebook page</a> to now featuring <span className="text-[#fcc201] font-bold">NITMUN AI</span>, its core remains unchanged: diplomacy, debate, and international dialogue. Where leaders are forged, and crises are averted.
+            Initiated in <span className="text-white font-bold">2011</span>, NITMUN is a premier global forum for formidable delegates. Evolving from <a href="https://www.facebook.com/nitmun/" target="_blank" rel="noopener noreferrer" className="text-[#fcc201] hover:bg-[#fcc201] hover:text-black px-1 font-bold tracking-wide transition-all duration-300 underline underline-offset-4 hover:no-underline">our earliest declassified Facebook archives</a> to now featuring <span className="text-[#fcc201] font-bold">NITMUN AI</span>, its core remains unchanged: diplomacy, debate, and international dialogue. Where leaders are forged, and crises are averted.
           </motion.div>
           
 

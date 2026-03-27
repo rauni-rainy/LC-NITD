@@ -80,168 +80,179 @@ export function Footer() {
     };
 
     return (
-        <footer id="contact" className="bg-gray-900 text-white py-12">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <footer id="contact" className="relative z-[100] block w-full bg-[#050505] text-white border-t-[4px] md:border-t-[8px] border-white/10 overflow-hidden">
+            {/* Continuous Marquee Top */}
+            <div className="w-full border-b-[4px] md:border-b-[8px] border-white/10 overflow-hidden bg-verve-gold py-3 md:py-5 flex interactive">
+                <div className="whitespace-nowrap font-heading text-3xl md:text-5xl uppercase tracking-widest animate-marquee text-black">
+                    {Array(15).fill('STAY CONNECTED • THE LITERARY CIRCLE ').join(' • ')}
+                </div>
+            </div>
 
-                    <div>
-                        {isLoading ? (
-                            <h3 className="font-cormorant text-2xl mb-4">Loading...</h3>
-                        ) : (
-                            <div className="mb-4">
-                                <EditableText
-                                    value={content.aboutHeading}
-                                    onSave={(val) => handleSave('aboutHeading', val)}
-                                    canEdit={canEdit}
-                                    className="font-cormorant text-2xl"
-                                    lastEditedBy={content.lastUpdatedBy}
-                                />
-                            </div>
-                        )}
+            {/* Main Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 w-full max-w-[1800px] mx-auto min-h-[50vh]">
 
-                        {isLoading ? (
-                            <p className="font-spectral text-gray-300 mb-6">Loading...</p>
-                        ) : (
-                            <div className="mb-6">
-                                <EditableText
-                                    value={content.aboutText}
-                                    onSave={(val) => handleSave('aboutText', val)}
-                                    canEdit={canEdit}
-                                    className="font-spectral text-gray-300"
-                                    lastEditedBy={content.lastUpdatedBy}
-                                />
-                            </div>
-                        )}
+                {/* Left Col - About (Span 7) */}
+                <div className="lg:col-span-7 border-b-[4px] lg:border-b-0 border-white/10 lg:border-r-[4px] p-8 md:p-16 lg:p-24 flex flex-col justify-center relative group">
+                    {/* Noise texture for brutalist feel */}
+                    <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.15] pointer-events-none mix-blend-overlay" />
 
-                        {isLoading ? (
-                            <h4 className="font-cormorant text-xl mb-3">Loading...</h4>
-                        ) : (
-                            <div className="mb-3">
-                                <EditableText
-                                    value={content.findUsLabel}
-                                    onSave={(val) => handleSave('findUsLabel', val)}
-                                    canEdit={canEdit}
-                                    className="font-cormorant text-xl"
-                                    lastEditedBy={content.lastUpdatedBy}
-                                />
-                            </div>
-                        )}
-
-                        <div className="flex space-x-4">
-                            <a
-                                href={siteConfig.social.facebook}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="p-2 bg-white/10 rounded-full hover:bg-primary-600 transition-colors duration-200"
-                                aria-label="Facebook"
-                            >
-                                <Facebook size={20} />
-                            </a>
-                            <a
-                                href={siteConfig.social.instagram}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="p-2 bg-white/10 rounded-full hover:bg-primary-600 transition-colors duration-200"
-                                aria-label="Instagram"
-                            >
-                                <Instagram size={20} />
-                            </a>
-                            <a
-                                href={siteConfig.social.youtube}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="p-2 bg-white/10 rounded-full hover:bg-primary-600 transition-colors duration-200"
-                                aria-label="YouTube"
-                            >
-                                <Youtube size={20} />
-                            </a>
+                    {isLoading ? (
+                        <div className="h-16 md:h-24 w-64 bg-white/10 animate-pulse mb-8" />
+                    ) : (
+                        <div className="mb-8 w-fit relative z-10">
+                            <EditableText
+                                value={content.aboutHeading}
+                                onSave={(val) => handleSave('aboutHeading', val)}
+                                canEdit={canEdit}
+                                className="font-heading text-6xl md:text-8xl lg:text-[7rem] font-black uppercase text-white/90 leading-none tracking-tighter"
+                                lastEditedBy={content.lastUpdatedBy}
+                            />
                         </div>
-                    </div>
+                    )}
 
+                    {isLoading ? (
+                        <div className="h-32 w-full bg-white/10 animate-pulse" />
+                    ) : (
+                        <div className="text-lg md:text-2xl font-mono leading-relaxed text-white/60 max-w-3xl relative z-10">
+                            <EditableText
+                                value={content.aboutText}
+                                onSave={(val) => handleSave('aboutText', val)}
+                                canEdit={canEdit}
+                                className="w-full"
+                                lastEditedBy={content.lastUpdatedBy}
+                            />
+                        </div>
+                    )}
+                </div>
 
-                    <div>
+                {/* Right Col (Span 5) */}
+                <div className="lg:col-span-5 flex flex-col">
+
+                    {/* Headquarters Section */}
+                    <div className="flex-1 p-8 md:p-12 lg:p-16 border-b-[4px] border-white/10 relative group hover:bg-white/5 transition-colors duration-500">
                         {isLoading ? (
-                            <h3 className="font-cormorant text-2xl mb-4">Loading...</h3>
+                            <div className="h-10 w-48 bg-white/10 animate-pulse mb-8" />
                         ) : (
-                            <div className="mb-4">
+                            <div className="mb-8">
                                 <EditableText
                                     value={content.headquartersHeading}
                                     onSave={(val) => handleSave('headquartersHeading', val)}
                                     canEdit={canEdit}
-                                    className="font-cormorant text-2xl"
+                                    className="font-heading text-4xl md:text-5xl uppercase text-primary-400 font-bold tracking-wider"
                                     lastEditedBy={content.lastUpdatedBy}
                                 />
                             </div>
                         )}
 
-                        <div className="space-y-3 font-spectral text-gray-300">
-                            <div className="flex items-start gap-3">
-                                <MapPin size={20} className="flex-shrink-0 mt-1" />
-                                {isLoading ? (
-                                    <p>Loading...</p>
-                                ) : (
+                        <div className="font-mono text-base md:text-xl text-white/70 space-y-8">
+                            <div className="flex items-start gap-4 md:gap-6">
+                                <MapPin className="w-6 h-6 md:w-8 md:h-8 shrink-0 mt-1 text-verve-pink" />
+                                {isLoading ? <div className="h-16 w-full bg-white/10 animate-pulse" /> :
                                     <EditableText
                                         value={content.address}
                                         onSave={(val) => handleSave('address', val)}
                                         canEdit={canEdit}
-                                        className=""
+                                        className="w-full leading-relaxed"
                                         lastEditedBy={content.lastUpdatedBy}
                                     />
-                                )}
+                                }
                             </div>
-                            <div className="flex items-start gap-3">
-                                <Mail size={20} className="flex-shrink-0 mt-1" />
-                                {isLoading ? (
-                                    <p>Loading...</p>
-                                ) : canEdit ? (
+                            <div className="flex items-center gap-4 md:gap-6">
+                                <Mail className="w-6 h-6 md:w-8 md:h-8 shrink-0 text-white" />
+                                {isLoading ? <div className="h-8 w-3/4 bg-white/10 animate-pulse" /> : canEdit ? (
                                     <EditableText
                                         value={content.email}
                                         onSave={(val) => handleSave('email', val)}
                                         canEdit={canEdit}
-                                        className="hover:text-primary-400 transition-colors"
+                                        className="w-full text-white hover:text-primary-300 transition-colors"
                                         lastEditedBy={content.lastUpdatedBy}
                                     />
                                 ) : (
-                                    <a
-                                        href={`mailto:${content.email}`}
-                                        className="hover:text-primary-400 transition-colors"
-                                    >
+                                    <a href={`mailto:${content.email}`} className="text-white hover:text-primary-300 transition-colors hover:underline underline-offset-8 break-all">
                                         {content.email}
                                     </a>
                                 )}
                             </div>
                         </div>
                     </div>
-                </div>
 
-
-                <div className="mt-12 pt-8 border-t border-gray-700">
-                    <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-                        <nav className="flex flex-wrap justify-center gap-6">
-                            {siteConfig.navigation.map((item) => (
-                                <a
-                                    key={item.label}
-                                    href={item.href}
-                                    target={item.external ? '_blank' : undefined}
-                                    rel={item.external ? 'noopener noreferrer' : undefined}
-                                    className="text-gray-400 hover:text-white transition-colors uppercase text-sm tracking-wider"
-                                >
-                                    {item.label}
-                                </a>
-                            ))}
-                        </nav>
+                    {/* Socials & Find Us */}
+                    <div className="p-8 md:p-12 lg:p-16 bg-white text-black relative group flex flex-col justify-center">
                         {isLoading ? (
-                            <p className="text-gray-400 text-sm text-center">Loading...</p>
+                            <div className="h-8 w-40 bg-black/10 animate-pulse mb-8" />
                         ) : (
-                            <EditableText
-                                value={content.copyrightText}
-                                onSave={(val) => handleSave('copyrightText', val)}
-                                canEdit={canEdit}
-                                className="text-gray-400 text-sm text-center"
-                                lastEditedBy={content.lastUpdatedBy}
-                            />
+                            <div className="mb-8">
+                                <EditableText
+                                    value={content.findUsLabel}
+                                    onSave={(val) => handleSave('findUsLabel', val)}
+                                    canEdit={canEdit}
+                                    className="font-heading text-3xl md:text-4xl font-black uppercase tracking-widest"
+                                    lastEditedBy={content.lastUpdatedBy}
+                                />
+                            </div>
                         )}
+
+                        <div className="flex flex-wrap gap-4 md:gap-6">
+                            <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" className="p-4 md:p-5 bg-black text-white rounded-none hover:rotate-[15deg] hover:scale-110 hover:-translate-y-2 transition-all duration-300 shadow-[8px_8px_0_0_#0ea5e9]">
+                                <Facebook size={24} className="md:w-8 md:h-8" />
+                            </a>
+                            <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" className="p-4 md:p-5 bg-black text-white rounded-none hover:-rotate-[15deg] hover:scale-110 hover:-translate-y-2 transition-all duration-300 shadow-[8px_8px_0_0_#e94560]">
+                                <Instagram size={24} className="md:w-8 md:h-8" />
+                            </a>
+                            <a href={siteConfig.social.youtube} target="_blank" rel="noopener noreferrer" className="p-4 md:p-5 bg-black text-white rounded-none hover:rotate-[15deg] hover:scale-110 hover:-translate-y-2 transition-all duration-300 shadow-[8px_8px_0_0_#fcc201]">
+                                <Youtube size={24} className="md:w-8 md:h-8" />
+                            </a>
+                        </div>
                     </div>
+
+                </div>
+            </div>
+
+            {/* Bottom Bar */}
+            <div className="w-full border-t-[4px] border-white/10 bg-[#050505]">
+                <div className="max-w-[1800px] mx-auto p-6 md:p-8 lg:px-12 flex flex-col lg:flex-row justify-between items-center gap-8">
+                    <nav className="flex flex-wrap justify-center gap-x-8 gap-y-6 font-mono font-bold uppercase text-xs md:text-sm tracking-widest">
+                        {siteConfig.navigation.map((item) => (
+                            <a
+                                key={item.label}
+                                href={item.href}
+                                target={item.external ? '_blank' : undefined}
+                                rel={item.external ? 'noopener noreferrer' : undefined}
+                                className="text-white/40 hover:text-white transition-colors relative group"
+                            >
+                                {item.label}
+                                <span className="absolute -bottom-2 left-0 w-0 h-[2px] bg-verve-gold group-hover:w-full transition-all duration-300" />
+                            </a>
+                        ))}
+                    </nav>
+                    
+                    {isLoading ? (
+                        <div className="h-4 w-64 bg-white/10 animate-pulse mt-4 lg:mt-0" />
+                    ) : (
+                        <div className="font-mono text-xs md:text-sm text-white/30 uppercase tracking-widest text-center mt-4 lg:mt-0">
+                            <div className="flex flex-wrap justify-center items-center gap-x-2 gap-y-1">
+                                <span>© ALL RIGHTS RESERVED. DESIGNED & DEVELOPED BY <span className="hidden md:inline">&nbsp;</span></span>
+                                <span className="relative inline-block text-white/70 font-bold ml-1 group">
+                                    <span className="relative z-10">THE LITERARY CIRCLE</span>
+                                    {/* Curved Underline SVG */}
+                                    <svg 
+                                        className="absolute w-[110%] h-[0.7rem] -bottom-2 -left-[5%] text-verve-gold opacity-90 transition-colors duration-300 group-hover:text-verve-pink z-0" 
+                                        viewBox="0 0 100 20" 
+                                        preserveAspectRatio="none"
+                                        style={{ filter: "drop-shadow(0px 2px 4px rgba(0,0,0,0.5))" }}
+                                    >
+                                        <path 
+                                            d="M3,16 Q50,-2 97,16" 
+                                            fill="none" 
+                                            stroke="currentColor" 
+                                            strokeWidth="5" 
+                                            strokeLinecap="round" 
+                                        />
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                    )}
                 </div>
             </div>
         </footer>
