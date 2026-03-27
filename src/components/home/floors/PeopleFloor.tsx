@@ -24,7 +24,6 @@ const PANELS = [
   },
 ];
 
-const MARQUEE = Array(8).fill('TEAM • ALUMNI • LITERARY CIRCLE • LEGACY • PEOPLE • ').join('');
 
 export function PeopleFloor({ isActive }: { isActive: boolean }) {
   return (
