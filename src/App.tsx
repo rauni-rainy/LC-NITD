@@ -8,9 +8,12 @@ import { PageTransition, Header } from './components/layout';
 
 function AnimatedRoutes() {
   const location = useLocation();
+  const hideHeaderRoutes = ['/verve', '/nitmunxiv', '/auditions'];
+  const shouldHideHeader = hideHeaderRoutes.includes(location.pathname);
+
   return (
     <>
-      <Header />
+      {!shouldHideHeader && <Header />}
       <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<PageTransition><HomePage /></PageTransition>} />

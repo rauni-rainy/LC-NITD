@@ -220,7 +220,7 @@ export function Header() {
                                                 <>
                                                     <Lock size={16} className="group-hover:hidden" />
                                                     <Unlock size={16} className="hidden group-hover:block text-yellow-300" />
-                                                    <span className="text-sm tracking-wide">Enter</span>
+                                                    <span className="text-sm tracking-wide">Login</span>
                                                 </>
                                             )}
                                         </div>
