@@ -1,4 +1,3 @@
-import { Footer } from '../components/layout';
 import { ElevatorShaft } from '../components/home/ElevatorShaft';
 import { SEO } from '../components/SEO';
 
@@ -41,7 +40,6 @@ export function HomePage() {
             <main>
                 <ElevatorShaft />
             </main>
-            <Footer />
         </div>
     );
 }
