@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, ChevronDown, Users } from 'lucide-react';
-import { Footer } from '../components/layout';
+import { SimpleFooter } from '../components/layout';
 import { SEO } from '../components/SEO';
 import { TeamCard, TeamFormModal } from '../components/team';
 import { teamService } from '../services/teamService';
@@ -226,7 +226,7 @@ export function TeamPage() {
                 </div>
             </main>
 
-            <Footer />
+            <SimpleFooter />
 
             <TeamFormModal
                 isOpen={isFormOpen}

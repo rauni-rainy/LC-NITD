@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, ChevronDown, Users, X, Search } from 'lucide-react';
-import { Footer } from '../components/layout';
+import { SimpleFooter } from '../components/layout';
 import { SEO } from '../components/SEO';
 import { AlumniCard, AlumniFormModal, AlumniDetailsModal } from '../components/alumni';
 import { alumniService } from '../services/alumniService';
@@ -268,7 +268,7 @@ export function AlumniPage() {
                 </div>
             </main>
 
-            <Footer />
+            <SimpleFooter />
 
             <AlumniFormModal
                 isOpen={isFormOpen}
