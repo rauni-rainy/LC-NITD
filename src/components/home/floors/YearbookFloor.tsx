@@ -19,6 +19,13 @@ const EDITIONS = [
     coverImage: '/images/yearbook/yearbook_2023.webp',
   },
   {
+    id: 'yb-2022',
+    title: 'Yearbook 2022',
+    year: '2022',
+    pdfUrl: '/pdfs/yearbook/Yearbook_2022.pdf',
+    coverImage: '/images/yearbook/yearbook_2022.webp',
+  },
+  {
     id: 'yb-2020',
     title: 'Yearbook 2020',
     year: '2020',
