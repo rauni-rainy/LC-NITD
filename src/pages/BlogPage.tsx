@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PenLine, BookOpen, Search } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Footer } from '../components/layout';
+import { SimpleFooter } from '../components/layout';
 import { SEO } from '../components/SEO';
 import { BlogPostCard, BlogPostDetail, CreatePostModal } from '../components/blog';
 import { LoginModal } from '../components/auth';
@@ -247,7 +247,7 @@ export function BlogPage() {
                 </section>
             </main>
 
-            <Footer />
+            <SimpleFooter />
 
             <AnimatePresence>
                 {selectedPost && (
